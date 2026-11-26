@@ -34,6 +34,17 @@ def main():
         print("Example days where the CO feature was filled:")
         processed = spark.read.parquet(str(run / "processed"))
         processed.filter("co_mean is null").select("station", "event_date", "co_mean", "co_mean_filled", "co_mean_filled_source", "split").orderBy("station", "event_date").show(10, truncate=False)
+
+        # > Ground truth: tomorrow's observed mean PM2.5 at the same station
+        # >> label = 1 when it is above the threshold; null when no fair answer exists
+        print("Next-day labels (ground truth), first 10 rows:")
+        processed.select("station", "event_date", "split", "pm25_mean", "target_date",
+                         "target_pm25_mean_observed", "target_pm25_observed_count",
+                         "label_status", "label").orderBy("station", "event_date").show(10, truncate=False)
+        print("Label status by split (only 'eligible' rows are used for training and testing):")
+        processed.groupBy("split", "label_status").count().orderBy("split", "label_status").show(truncate=False)
+        print("Class counts on eligible rows (label 1 = next day above the threshold):")
+        processed.filter("label_status = 'eligible'").groupBy("split", "label").count().orderBy("split", "label").show(truncate=False)
         print(f"Full quality report: {path}")
     finally:
         spark.stop()
