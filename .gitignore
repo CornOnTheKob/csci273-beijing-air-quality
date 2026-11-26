@@ -1,0 +1,20 @@
+env/
+__pycache__/
+.pytest_cache/
+
+# data stays in S3
+*.csv
+*.parquet
+out/
+spark-warehouse/
+
+# credentials
+.env
+*.pem
+credentials*
+
+.DS_Store
+
+# Word lock files and local-only backups (Git history replaces backups/)
+~$*
+backups/
