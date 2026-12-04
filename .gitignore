@@ -5,6 +5,8 @@ __pycache__/
 # data stays in S3
 *.csv
 *.parquet
+!evidence/**/*.csv
+run-*.log
 out/
 spark-warehouse/
 

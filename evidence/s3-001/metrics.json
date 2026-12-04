@@ -1,0 +1,383 @@
+{
+  "task": "binary classification: next calendar day mean PM2.5 > threshold at the same station",
+  "unit": "station-day; features from event_date, label from target_date = event_date + 1",
+  "prediction_time": "after the last hourly reading (hour 23) of event_date",
+  "rows": {
+    "train": 10279,
+    "validation": 3438,
+    "test": 3411
+  },
+  "class_counts": {
+    "train": {
+      "1": 4401,
+      "0": 5878
+    },
+    "validation": {
+      "1": 1189,
+      "0": 2249
+    },
+    "test": {
+      "1": 1318,
+      "0": 2093
+    }
+  },
+  "model_selection": {
+    "metric": "validation weighted F1 (custom-imputer features)",
+    "candidates": [
+      {
+        "candidate": "logreg_l2_0.0",
+        "settings": {
+          "name": "logreg_l2_0.0",
+          "kind": "logreg",
+          "regParam": 0.0
+        },
+        "validation": {
+          "rows": 3438,
+          "accuracy": 0.7574171029668412,
+          "weighted_f1": 0.7587623140273694,
+          "per_class": {
+            "0": {
+              "precision": 0.8232069438099588,
+              "recall": 0.8012449977767897,
+              "f1": 0.8120775123929698,
+              "support": 2249
+            },
+            "1": {
+              "precision": 0.6421136909527622,
+              "recall": 0.6745164003364171,
+              "f1": 0.6579163248564397,
+              "support": 1189
+            }
+          },
+          "confusion_matrix": {
+            "actual_0_predicted_0": 1802,
+            "actual_0_predicted_1": 447,
+            "actual_1_predicted_0": 387,
+            "actual_1_predicted_1": 802
+          }
+        }
+      },
+      {
+        "candidate": "logreg_l2_0.01",
+        "settings": {
+          "name": "logreg_l2_0.01",
+          "kind": "logreg",
+          "regParam": 0.01
+        },
+        "validation": {
+          "rows": 3438,
+          "accuracy": 0.7594531704479348,
+          "weighted_f1": 0.7598046465078151,
+          "per_class": {
+            "0": {
+              "precision": 0.8182632050134289,
+              "recall": 0.8128056914184082,
+              "f1": 0.8155253178674995,
+              "support": 2249
+            },
+            "1": {
+              "precision": 0.6503322259136213,
+              "recall": 0.6585365853658537,
+              "f1": 0.6544086920183869,
+              "support": 1189
+            }
+          },
+          "confusion_matrix": {
+            "actual_0_predicted_0": 1828,
+            "actual_0_predicted_1": 421,
+            "actual_1_predicted_0": 406,
+            "actual_1_predicted_1": 783
+          }
+        }
+      },
+      {
+        "candidate": "logreg_l2_0.1",
+        "settings": {
+          "name": "logreg_l2_0.1",
+          "kind": "logreg",
+          "regParam": 0.1
+        },
+        "validation": {
+          "rows": 3438,
+          "accuracy": 0.7559627690517743,
+          "weighted_f1": 0.7503479002107141,
+          "per_class": {
+            "0": {
+              "precision": 0.7891714520098442,
+              "recall": 0.8554913294797688,
+              "f1": 0.8209942393855345,
+              "support": 2249
+            },
+            "1": {
+              "precision": 0.675,
+              "recall": 0.567703952901598,
+              "f1": 0.6167199634536318,
+              "support": 1189
+            }
+          },
+          "confusion_matrix": {
+            "actual_0_predicted_0": 1924,
+            "actual_0_predicted_1": 325,
+            "actual_1_predicted_0": 514,
+            "actual_1_predicted_1": 675
+          }
+        }
+      },
+      {
+        "candidate": "rf_100_d5",
+        "settings": {
+          "name": "rf_100_d5",
+          "kind": "rf",
+          "numTrees": 100,
+          "maxDepth": 5
+        },
+        "validation": {
+          "rows": 3438,
+          "accuracy": 0.768760907504363,
+          "weighted_f1": 0.7665641632577761,
+          "per_class": {
+            "0": {
+              "precision": 0.8112157534246576,
+              "recall": 0.8425967096487328,
+              "f1": 0.826608505997819,
+              "support": 2249
+            },
+            "1": {
+              "precision": 0.6787658802177858,
+              "recall": 0.6291000841042893,
+              "f1": 0.6529899607158446,
+              "support": 1189
+            }
+          },
+          "confusion_matrix": {
+            "actual_0_predicted_0": 1895,
+            "actual_0_predicted_1": 354,
+            "actual_1_predicted_0": 441,
+            "actual_1_predicted_1": 748
+          }
+        }
+      },
+      {
+        "candidate": "rf_100_d8",
+        "settings": {
+          "name": "rf_100_d8",
+          "kind": "rf",
+          "numTrees": 100,
+          "maxDepth": 8
+        },
+        "validation": {
+          "rows": 3438,
+          "accuracy": 0.7705061082024433,
+          "weighted_f1": 0.7709723257663966,
+          "per_class": {
+            "0": {
+              "precision": 0.8276481149012568,
+              "recall": 0.8199199644286349,
+              "f1": 0.8237659146750056,
+              "support": 2249
+            },
+            "1": {
+              "precision": 0.6652892561983471,
+              "recall": 0.6770395290159799,
+              "f1": 0.6711129637348895,
+              "support": 1189
+            }
+          },
+          "confusion_matrix": {
+            "actual_0_predicted_0": 1844,
+            "actual_0_predicted_1": 405,
+            "actual_1_predicted_0": 384,
+            "actual_1_predicted_1": 805
+          }
+        }
+      }
+    ],
+    "chosen": {
+      "name": "rf_100_d8",
+      "kind": "rf",
+      "numTrees": 100,
+      "maxDepth": 8
+    }
+  },
+  "imputer_comparison": {
+    "custom": {
+      "features": {
+        "numeric": [
+          "pm25_mean_filled",
+          "pm10_mean_filled",
+          "so2_mean_filled",
+          "no2_mean_filled",
+          "co_mean_filled",
+          "o3_mean_filled",
+          "temp_mean_filled",
+          "pres_mean_filled",
+          "dewp_mean_filled",
+          "wspm_mean_filled",
+          "rain_total_filled",
+          "month_sin",
+          "month_cos"
+        ],
+        "categorical": [
+          "station",
+          "wd_mode_filled"
+        ]
+      },
+      "validation": {
+        "rows": 3438,
+        "accuracy": 0.7705061082024433,
+        "weighted_f1": 0.7709723257663966,
+        "per_class": {
+          "0": {
+            "precision": 0.8276481149012568,
+            "recall": 0.8199199644286349,
+            "f1": 0.8237659146750056,
+            "support": 2249
+          },
+          "1": {
+            "precision": 0.6652892561983471,
+            "recall": 0.6770395290159799,
+            "f1": 0.6711129637348895,
+            "support": 1189
+          }
+        },
+        "confusion_matrix": {
+          "actual_0_predicted_0": 1844,
+          "actual_0_predicted_1": 405,
+          "actual_1_predicted_0": 384,
+          "actual_1_predicted_1": 805
+        }
+      },
+      "test": {
+        "rows": 3411,
+        "accuracy": 0.7299912049252418,
+        "weighted_f1": 0.7301226267934537,
+        "per_class": {
+          "0": {
+            "precision": 0.7809204218600192,
+            "recall": 0.7783086478738652,
+            "f1": 0.7796123474515434,
+            "support": 2093
+          },
+          "1": {
+            "precision": 0.6498113207547169,
+            "recall": 0.6532625189681336,
+            "f1": 0.6515323496027242,
+            "support": 1318
+          }
+        },
+        "confusion_matrix": {
+          "actual_0_predicted_0": 1629,
+          "actual_0_predicted_1": 464,
+          "actual_1_predicted_0": 457,
+          "actual_1_predicted_1": 861
+        }
+      }
+    },
+    "baseline": {
+      "features": {
+        "numeric": [
+          "pm25_mean_baseline_filled",
+          "pm10_mean_baseline_filled",
+          "so2_mean_baseline_filled",
+          "no2_mean_baseline_filled",
+          "co_mean_baseline_filled",
+          "o3_mean_baseline_filled",
+          "temp_mean_baseline_filled",
+          "pres_mean_baseline_filled",
+          "dewp_mean_baseline_filled",
+          "wspm_mean_baseline_filled",
+          "rain_total_baseline_filled",
+          "month_sin",
+          "month_cos"
+        ],
+        "categorical": [
+          "station",
+          "wd_mode_baseline_filled"
+        ]
+      },
+      "validation": {
+        "rows": 3438,
+        "accuracy": 0.7658522396742292,
+        "weighted_f1": 0.766632245253249,
+        "per_class": {
+          "0": {
+            "precision": 0.8261065943992774,
+            "recall": 0.8132503334815474,
+            "f1": 0.8196280528792292,
+            "support": 2249
+          },
+          "1": {
+            "precision": 0.6568627450980392,
+            "recall": 0.6761984861227922,
+            "f1": 0.6663903854123497,
+            "support": 1189
+          }
+        },
+        "confusion_matrix": {
+          "actual_0_predicted_0": 1829,
+          "actual_0_predicted_1": 420,
+          "actual_1_predicted_0": 385,
+          "actual_1_predicted_1": 804
+        }
+      },
+      "test": {
+        "rows": 3411,
+        "accuracy": 0.7267663441805922,
+        "weighted_f1": 0.7269555111465449,
+        "per_class": {
+          "0": {
+            "precision": 0.7786845895343255,
+            "recall": 0.774964166268514,
+            "f1": 0.7768199233716475,
+            "support": 2093
+          },
+          "1": {
+            "precision": 0.6453313253012049,
+            "recall": 0.650227617602428,
+            "f1": 0.6477702191987907,
+            "support": 1318
+          }
+        },
+        "confusion_matrix": {
+          "actual_0_predicted_0": 1622,
+          "actual_0_predicted_1": 471,
+          "actual_1_predicted_0": 461,
+          "actual_1_predicted_1": 857
+        }
+      }
+    }
+  },
+  "majority_baseline": {
+    "predicted_class": 0.0,
+    "test": {
+      "rows": 3411,
+      "accuracy": 0.6136030489592494,
+      "weighted_f1": 0.4666683072208245,
+      "per_class": {
+        "0": {
+          "precision": 0.6136030489592494,
+          "recall": 1.0,
+          "f1": 0.7605377906976744,
+          "support": 2093
+        },
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1318
+        }
+      },
+      "confusion_matrix": {
+        "actual_0_predicted_0": 2093,
+        "actual_0_predicted_1": 0,
+        "actual_1_predicted_0": 1318,
+        "actual_1_predicted_1": 0
+      }
+    }
+  },
+  "notes": [
+    "Test split scored once, after settings were fixed on validation.",
+    "Custom and baseline differ only in the imputed feature columns."
+  ],
+  "run_id": "s3-001"
+}

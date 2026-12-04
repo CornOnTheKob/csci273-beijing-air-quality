@@ -1,0 +1,2219 @@
+{
+  "counts": {
+    "input": 420768,
+    "valid": 420768,
+    "rejected": 0,
+    "rejected_by_reason": {},
+    "reconciles": true
+  },
+  "source_manifest": [
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Aotizhongxin_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Changping_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Dingling_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Dongsi_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Guanyuan_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Gucheng_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Huairou_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Nongzhanguan_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Shunyi_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Tiantan_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Wanliu_20130301-20170228.csv",
+      "count": 35064
+    },
+    {
+      "source_file": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/PRSA_Data_Wanshouxigong_20130301-20170228.csv",
+      "count": 35064
+    }
+  ],
+  "date_range": {
+    "first_date": "2013-03-01",
+    "last_date": "2017-02-28",
+    "days": 1461
+  },
+  "coverage": [
+    {
+      "station": "Aotizhongxin",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Changping",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Dingling",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Dongsi",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Guanyuan",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Gucheng",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Huairou",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Nongzhanguan",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Shunyi",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Tiantan",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Wanliu",
+      "hours": 35064,
+      "missing_hours": 0
+    },
+    {
+      "station": "Wanshouxigong",
+      "hours": 35064,
+      "missing_hours": 0
+    }
+  ],
+  "missing_before_imputation": {
+    "pm25": {
+      "missing": 8739,
+      "rate": 0.020769164955509924
+    },
+    "pm10": {
+      "missing": 6449,
+      "rate": 0.015326735873450452
+    },
+    "so2": {
+      "missing": 9021,
+      "rate": 0.021439368012776638
+    },
+    "no2": {
+      "missing": 12116,
+      "rate": 0.028794965396608106
+    },
+    "co": {
+      "missing": 20701,
+      "rate": 0.049198132937866
+    },
+    "o3": {
+      "missing": 13277,
+      "rate": 0.03155420564301468
+    },
+    "temp": {
+      "missing": 398,
+      "rate": 0.0009458894212487642
+    },
+    "pres": {
+      "missing": 393,
+      "rate": 0.0009340063883185034
+    },
+    "dewp": {
+      "missing": 403,
+      "rate": 0.000957772454179025
+    },
+    "rain": {
+      "missing": 390,
+      "rate": 0.0009268765685603468
+    },
+    "wspm": {
+      "missing": 318,
+      "rate": 0.0007557608943645905
+    },
+    "wd": {
+      "missing": 1822,
+      "rate": 0.004330177199787056
+    }
+  },
+  "invalid_measurements_on_valid_rows": {
+    "pm25": 0,
+    "pm10": 0,
+    "so2": 0,
+    "no2": 0,
+    "co": 0,
+    "o3": 0,
+    "temp": 0,
+    "pres": 0,
+    "dewp": 0,
+    "rain": 0,
+    "wspm": 0,
+    "wd": 0
+  },
+  "suspicious_flags": {
+    "pm25_gt_pm10": 21312,
+    "dewp_gt_temp": 0
+  },
+  "rows_with_any_missing": 38600,
+  "timestamp_policy": "Beijing local wall-clock time assumed; event_ts timestamp_ntz; no UTC conversion.",
+  "duplicate_policy": "Quarantine all conflicting station-hour records; keep the lowest source_row_no among identical measurement copies.",
+  "daily": {
+    "station_days": 17532,
+    "min_daily_hours": 18,
+    "coverage_rule": "At least min_daily_hours for daily means, wind mode and target. Rain total requires all 24 hours.",
+    "pm25_coverage_histogram": [
+      {
+        "pm25_observed_count": 0,
+        "count": 65
+      },
+      {
+        "pm25_observed_count": 1,
+        "count": 1
+      },
+      {
+        "pm25_observed_count": 2,
+        "count": 2
+      },
+      {
+        "pm25_observed_count": 3,
+        "count": 3
+      },
+      {
+        "pm25_observed_count": 4,
+        "count": 2
+      },
+      {
+        "pm25_observed_count": 5,
+        "count": 4
+      },
+      {
+        "pm25_observed_count": 6,
+        "count": 7
+      },
+      {
+        "pm25_observed_count": 7,
+        "count": 8
+      },
+      {
+        "pm25_observed_count": 8,
+        "count": 4
+      },
+      {
+        "pm25_observed_count": 9,
+        "count": 11
+      },
+      {
+        "pm25_observed_count": 10,
+        "count": 14
+      },
+      {
+        "pm25_observed_count": 11,
+        "count": 14
+      },
+      {
+        "pm25_observed_count": 12,
+        "count": 25
+      },
+      {
+        "pm25_observed_count": 13,
+        "count": 36
+      },
+      {
+        "pm25_observed_count": 14,
+        "count": 24
+      },
+      {
+        "pm25_observed_count": 15,
+        "count": 45
+      },
+      {
+        "pm25_observed_count": 16,
+        "count": 57
+      },
+      {
+        "pm25_observed_count": 17,
+        "count": 46
+      },
+      {
+        "pm25_observed_count": 18,
+        "count": 51
+      },
+      {
+        "pm25_observed_count": 19,
+        "count": 66
+      },
+      {
+        "pm25_observed_count": 20,
+        "count": 138
+      },
+      {
+        "pm25_observed_count": 21,
+        "count": 215
+      },
+      {
+        "pm25_observed_count": 22,
+        "count": 562
+      },
+      {
+        "pm25_observed_count": 23,
+        "count": 988
+      },
+      {
+        "pm25_observed_count": 24,
+        "count": 15144
+      }
+    ],
+    "splits": [
+      {
+        "split": "validation",
+        "first_date": "2015-07-26",
+        "last_date": "2016-05-12",
+        "days": 292,
+        "rows": 3504
+      },
+      {
+        "split": "test",
+        "first_date": "2016-05-13",
+        "last_date": "2017-02-28",
+        "days": 292,
+        "rows": 3504
+      },
+      {
+        "split": "train",
+        "first_date": "2013-03-01",
+        "last_date": "2015-07-25",
+        "days": 877,
+        "rows": 10524
+      }
+    ],
+    "label_status_counts": [
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "count": 3411
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "count": 81
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "count": 10279
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "count": 233
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "count": 3438
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "count": 54
+      }
+    ],
+    "class_counts": [
+      {
+        "split": "test",
+        "label": 0.0,
+        "count": 2093
+      },
+      {
+        "split": "test",
+        "label": 1.0,
+        "count": 1318
+      },
+      {
+        "split": "train",
+        "label": 0.0,
+        "count": 5878
+      },
+      {
+        "split": "train",
+        "label": 1.0,
+        "count": 4401
+      },
+      {
+        "split": "validation",
+        "label": 0.0,
+        "count": 2249
+      },
+      {
+        "split": "validation",
+        "label": 1.0,
+        "count": 1189
+      }
+    ]
+  },
+  "imputation": {
+    "fit_rows": 10279,
+    "fit_period": "training eligible station-days only",
+    "custom_rule": "station/month mean with >= 10 observed training days; global training mean fallback",
+    "wind_rule": "training station/month mode; global training mode; unknown; alphabetical ties",
+    "baseline_rule": "global training mean and global training wind mode",
+    "dropped_all_null_training_features": [],
+    "numeric_features": [
+      "pm25_mean",
+      "pm10_mean",
+      "so2_mean",
+      "no2_mean",
+      "co_mean",
+      "o3_mean",
+      "temp_mean",
+      "pres_mean",
+      "dewp_mean",
+      "wspm_mean",
+      "rain_total"
+    ],
+    "custom_features": [
+      "pm25_mean_filled",
+      "pm10_mean_filled",
+      "so2_mean_filled",
+      "no2_mean_filled",
+      "co_mean_filled",
+      "o3_mean_filled",
+      "temp_mean_filled",
+      "pres_mean_filled",
+      "dewp_mean_filled",
+      "wspm_mean_filled",
+      "rain_total_filled"
+    ],
+    "baseline_features": [
+      "pm25_mean_baseline_filled",
+      "pm10_mean_baseline_filled",
+      "so2_mean_baseline_filled",
+      "no2_mean_baseline_filled",
+      "co_mean_baseline_filled",
+      "o3_mean_baseline_filled",
+      "temp_mean_baseline_filled",
+      "pres_mean_baseline_filled",
+      "dewp_mean_baseline_filled",
+      "wspm_mean_baseline_filled",
+      "rain_total_baseline_filled"
+    ],
+    "global_training_values": {
+      "pm25_mean": 80.49534583896245,
+      "pm10_mean": 108.76092583277452,
+      "so2_mean": 19.355785116057714,
+      "no2_mean": 51.90133698945624,
+      "co_mean": 1203.0690428616422,
+      "o3_mean": 60.44643182303638,
+      "temp_mean": 14.41563320850387,
+      "pres_mean": 1009.3696056201424,
+      "dewp_mean": 2.97669792023324,
+      "wspm_mean": 1.6989821350561043,
+      "rain_total": 1.4290424170849323
+    },
+    "global_training_wind_mode": "NE",
+    "missing_by_split": {
+      "train": {
+        "before": {
+          "pm25_mean": {
+            "missing": 107,
+            "rate": 0.010409572915653274
+          },
+          "pm10_mean": {
+            "missing": 77,
+            "rate": 0.00749100107014301
+          },
+          "so2_mean": {
+            "missing": 182,
+            "rate": 0.017706002529428933
+          },
+          "no2_mean": {
+            "missing": 280,
+            "rate": 0.027240003891429127
+          },
+          "co_mean": {
+            "missing": 684,
+            "rate": 0.066543438077634
+          },
+          "o3_mean": {
+            "missing": 327,
+            "rate": 0.031812433116061876
+          },
+          "temp_mean": {
+            "missing": 1,
+            "rate": 9.728572818367545e-05
+          },
+          "pres_mean": {
+            "missing": 1,
+            "rate": 9.728572818367545e-05
+          },
+          "dewp_mean": {
+            "missing": 1,
+            "rate": 9.728572818367545e-05
+          },
+          "wspm_mean": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "rain_total": {
+            "missing": 118,
+            "rate": 0.011479715925673704
+          },
+          "wd_mode": {
+            "missing": 3,
+            "rate": 0.00029185718455102634
+          }
+        },
+        "custom_after": {
+          "pm25_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pm10_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "so2_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "no2_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "co_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "o3_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "temp_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pres_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "dewp_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wspm_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "rain_total_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wd_mode_filled": {
+            "missing": 0,
+            "rate": 0.0
+          }
+        },
+        "baseline_after": {
+          "pm25_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pm10_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "so2_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "no2_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "co_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "o3_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "temp_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pres_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "dewp_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wspm_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "rain_total_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wd_mode_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "validation": {
+        "before": {
+          "pm25_mean": {
+            "missing": 31,
+            "rate": 0.009016870273414777
+          },
+          "pm10_mean": {
+            "missing": 19,
+            "rate": 0.005526468877254218
+          },
+          "so2_mean": {
+            "missing": 24,
+            "rate": 0.006980802792321117
+          },
+          "no2_mean": {
+            "missing": 38,
+            "rate": 0.011052937754508435
+          },
+          "co_mean": {
+            "missing": 37,
+            "rate": 0.010762070971495055
+          },
+          "o3_mean": {
+            "missing": 27,
+            "rate": 0.007853403141361256
+          },
+          "temp_mean": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pres_mean": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "dewp_mean": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wspm_mean": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "rain_total": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wd_mode": {
+            "missing": 1,
+            "rate": 0.00029086678301337986
+          }
+        },
+        "custom_after": {
+          "pm25_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pm10_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "so2_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "no2_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "co_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "o3_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "temp_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pres_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "dewp_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wspm_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "rain_total_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wd_mode_filled": {
+            "missing": 0,
+            "rate": 0.0
+          }
+        },
+        "baseline_after": {
+          "pm25_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pm10_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "so2_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "no2_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "co_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "o3_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "temp_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pres_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "dewp_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wspm_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "rain_total_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wd_mode_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "test": {
+        "before": {
+          "pm25_mean": {
+            "missing": 52,
+            "rate": 0.01524479624743477
+          },
+          "pm10_mean": {
+            "missing": 42,
+            "rate": 0.012313104661389622
+          },
+          "so2_mean": {
+            "missing": 57,
+            "rate": 0.016710642040457344
+          },
+          "no2_mean": {
+            "missing": 57,
+            "rate": 0.016710642040457344
+          },
+          "co_mean": {
+            "missing": 76,
+            "rate": 0.022280856053943126
+          },
+          "o3_mean": {
+            "missing": 76,
+            "rate": 0.022280856053943126
+          },
+          "temp_mean": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pres_mean": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "dewp_mean": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wspm_mean": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "rain_total": {
+            "missing": 73,
+            "rate": 0.02140134857812958
+          },
+          "wd_mode": {
+            "missing": 5,
+            "rate": 0.001465845793022574
+          }
+        },
+        "custom_after": {
+          "pm25_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pm10_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "so2_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "no2_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "co_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "o3_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "temp_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pres_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "dewp_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wspm_mean_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "rain_total_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wd_mode_filled": {
+            "missing": 0,
+            "rate": 0.0
+          }
+        },
+        "baseline_after": {
+          "pm25_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pm10_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "so2_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "no2_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "co_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "o3_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "temp_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "pres_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "dewp_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wspm_mean_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "rain_total_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          },
+          "wd_mode_baseline_filled": {
+            "missing": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "fill_sources": [
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "wd_mode",
+        "source": "observed",
+        "count": 10276
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm25_mean",
+        "source": "observed",
+        "count": 107
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "wd_mode",
+        "source": "observed",
+        "count": 233
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm25_mean",
+        "source": "station_month",
+        "count": 126
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "no2_mean",
+        "source": "station_month",
+        "count": 280
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "pres_mean",
+        "source": "observed",
+        "count": 3438
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "dewp_mean",
+        "source": "observed",
+        "count": 3438
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "no2_mean",
+        "source": "observed",
+        "count": 43
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "wspm_mean",
+        "source": "observed",
+        "count": 3411
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "o3_mean",
+        "source": "station_month",
+        "count": 76
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "co_mean",
+        "source": "station_month",
+        "count": 37
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "rain_total",
+        "source": "station_month",
+        "count": 73
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "pm25_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "wspm_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "o3_mean",
+        "source": "observed",
+        "count": 146
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "temp_mean",
+        "source": "observed",
+        "count": 233
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "so2_mean",
+        "source": "station_month",
+        "count": 93
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "no2_mean",
+        "source": "observed",
+        "count": 3400
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "temp_mean",
+        "source": "observed",
+        "count": 3438
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "rain_total",
+        "source": "observed",
+        "count": 3438
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "co_mean",
+        "source": "observed",
+        "count": 42
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "o3_mean",
+        "source": "observed",
+        "count": 3335
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "dewp_mean",
+        "source": "observed",
+        "count": 3411
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "rain_total",
+        "source": "observed",
+        "count": 3338
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "rain_total",
+        "source": "station_month",
+        "count": 118
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "so2_mean",
+        "source": "station_month",
+        "count": 24
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "co_mean",
+        "source": "observed",
+        "count": 11
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "no2_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "co_mean",
+        "source": "station_month",
+        "count": 101
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "o3_mean",
+        "source": "station_month",
+        "count": 87
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "o3_mean",
+        "source": "observed",
+        "count": 3411
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "dewp_mean",
+        "source": "observed",
+        "count": 54
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "wspm_mean",
+        "source": "observed",
+        "count": 54
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "rain_total",
+        "source": "observed",
+        "count": 54
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "wd_mode",
+        "source": "observed",
+        "count": 54
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "pm25_mean",
+        "source": "station_month",
+        "count": 31
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "no2_mean",
+        "source": "station_month",
+        "count": 38
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm10_mean",
+        "source": "observed",
+        "count": 62
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "so2_mean",
+        "source": "observed",
+        "count": 63
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "no2_mean",
+        "source": "observed",
+        "count": 64
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "dewp_mean",
+        "source": "observed",
+        "count": 81
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "wspm_mean",
+        "source": "observed",
+        "count": 81
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "wd_mode",
+        "source": "observed",
+        "count": 81
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm10_mean",
+        "source": "station_month",
+        "count": 19
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "so2_mean",
+        "source": "observed",
+        "count": 11
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "pres_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "dewp_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "pres_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "so2_mean",
+        "source": "observed",
+        "count": 10097
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm10_mean",
+        "source": "observed",
+        "count": 141
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm10_mean",
+        "source": "station_month",
+        "count": 92
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "no2_mean",
+        "source": "station_month",
+        "count": 100
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "co_mean",
+        "source": "observed",
+        "count": 3401
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "temp_mean",
+        "source": "observed",
+        "count": 54
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "o3_mean",
+        "source": "station_month",
+        "count": 27
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "co_mean",
+        "source": "observed",
+        "count": 63
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "o3_mean",
+        "source": "observed",
+        "count": 60
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm25_mean",
+        "source": "observed",
+        "count": 53
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "o3_mean",
+        "source": "station_month",
+        "count": 21
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "pm10_mean",
+        "source": "observed",
+        "count": 11
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "temp_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "rain_total",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "co_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "dewp_mean",
+        "source": "observed",
+        "count": 10278
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "co_mean",
+        "source": "station_month",
+        "count": 684
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "o3_mean",
+        "source": "station_month",
+        "count": 327
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "wspm_mean",
+        "source": "observed",
+        "count": 233
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "pm25_mean",
+        "source": "observed",
+        "count": 3407
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "pm10_mean",
+        "source": "observed",
+        "count": 3419
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "so2_mean",
+        "source": "observed",
+        "count": 43
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "no2_mean",
+        "source": "observed",
+        "count": 3354
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "pres_mean",
+        "source": "observed",
+        "count": 3411
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "no2_mean",
+        "source": "station_month",
+        "count": 57
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pres_mean",
+        "source": "observed",
+        "count": 81
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "rain_total",
+        "source": "observed",
+        "count": 80
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "wspm_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "so2_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "o3_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "pm25_mean",
+        "source": "observed",
+        "count": 10172
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "no2_mean",
+        "source": "observed",
+        "count": 9999
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "wspm_mean",
+        "source": "observed",
+        "count": 10279
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "so2_mean",
+        "source": "observed",
+        "count": 140
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pres_mean",
+        "source": "observed",
+        "count": 233
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "rain_total",
+        "source": "observed",
+        "count": 233
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "so2_mean",
+        "source": "station_month",
+        "count": 182
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "so2_mean",
+        "source": "observed",
+        "count": 3414
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "wspm_mean",
+        "source": "observed",
+        "count": 3438
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "o3_mean",
+        "source": "observed",
+        "count": 43
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "so2_mean",
+        "source": "observed",
+        "count": 3354
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "co_mean",
+        "source": "observed",
+        "count": 3335
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "temp_mean",
+        "source": "observed",
+        "count": 3411
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "co_mean",
+        "source": "station_month",
+        "count": 76
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "temp_mean",
+        "source": "observed",
+        "count": 81
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "wd_mode",
+        "source": "station_month",
+        "count": 5
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "co_mean",
+        "source": "observed",
+        "count": 132
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "dewp_mean",
+        "source": "observed",
+        "count": 233
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "pm10_mean",
+        "source": "station_month",
+        "count": 77
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "wd_mode",
+        "source": "observed",
+        "count": 3437
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "pm25_mean",
+        "source": "observed",
+        "count": 3359
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "pm10_mean",
+        "source": "station_month",
+        "count": 42
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "so2_mean",
+        "source": "station_month",
+        "count": 57
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "pm10_mean",
+        "source": "station_month",
+        "count": 19
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm25_mean",
+        "source": "station_month",
+        "count": 28
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "so2_mean",
+        "source": "station_month",
+        "count": 18
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "co_mean",
+        "source": "station_month",
+        "count": 18
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "wd_mode",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "pm10_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "temp_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "dewp_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "rain_total",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "crosses_split_boundary",
+        "feature": "wd_mode",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "pm10_mean",
+        "source": "observed",
+        "count": 10202
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "co_mean",
+        "source": "observed",
+        "count": 9595
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "o3_mean",
+        "source": "observed",
+        "count": 9952
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "temp_mean",
+        "source": "observed",
+        "count": 10278
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "pres_mean",
+        "source": "observed",
+        "count": 10278
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "rain_total",
+        "source": "observed",
+        "count": 10161
+      },
+      {
+        "split": "train",
+        "label_status": "insufficient_target_coverage",
+        "feature": "no2_mean",
+        "source": "observed",
+        "count": 133
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "pm25_mean",
+        "source": "station_month",
+        "count": 107
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm25_mean",
+        "source": "station_month",
+        "count": 23
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm10_mean",
+        "source": "observed",
+        "count": 38
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pres_mean",
+        "source": "observed",
+        "count": 54
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "pm10_mean",
+        "source": "observed",
+        "count": 3369
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "wd_mode",
+        "source": "observed",
+        "count": 3406
+      },
+      {
+        "split": "test",
+        "label_status": "eligible",
+        "feature": "pm25_mean",
+        "source": "station_month",
+        "count": 52
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "no2_mean",
+        "source": "station_month",
+        "count": 17
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "pm25_mean",
+        "source": "observed",
+        "count": 11
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "no2_mean",
+        "source": "observed",
+        "count": 11
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "o3_mean",
+        "source": "observed",
+        "count": 11
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm25_mean",
+        "source": "observed",
+        "count": 31
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "no2_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "o3_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "rain_total",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "wd_mode",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "temp_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "pm10_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "wspm_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "so2_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "pres_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "co_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "pm25_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "crosses_split_boundary",
+        "feature": "dewp_mean",
+        "source": "observed",
+        "count": 12
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "wd_mode",
+        "source": "station_month",
+        "count": 3
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "pm10_mean",
+        "source": "station_month",
+        "count": 16
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "dewp_mean",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "pres_mean",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "test",
+        "label_status": "insufficient_target_coverage",
+        "feature": "rain_total",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "train",
+        "label_status": "eligible",
+        "feature": "temp_mean",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "so2_mean",
+        "source": "station_month",
+        "count": 11
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "co_mean",
+        "source": "station_month",
+        "count": 12
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "o3_mean",
+        "source": "station_month",
+        "count": 11
+      },
+      {
+        "split": "validation",
+        "label_status": "insufficient_target_coverage",
+        "feature": "no2_mean",
+        "source": "station_month",
+        "count": 11
+      },
+      {
+        "split": "validation",
+        "label_status": "eligible",
+        "feature": "wd_mode",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "pm25_mean",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "pm10_mean",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "so2_mean",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "no2_mean",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "co_mean",
+        "source": "station_month",
+        "count": 1
+      },
+      {
+        "split": "test",
+        "label_status": "missing_next_day",
+        "feature": "o3_mean",
+        "source": "station_month",
+        "count": 1
+      }
+    ]
+  },
+  "eda": {
+    "directory": "reports/eda",
+    "distributions_period": "2013-03-01 through 2015-07-25",
+    "quality_period": "full input period",
+    "gap_summary": [
+      {
+        "feature": "co",
+        "gaps": 4767,
+        "missing_hours": 20701,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 1517
+      },
+      {
+        "feature": "dewp",
+        "gaps": 237,
+        "missing_hours": 403,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 7
+      },
+      {
+        "feature": "no2",
+        "gaps": 3743,
+        "missing_hours": 12116,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 900
+      },
+      {
+        "feature": "o3",
+        "gaps": 4550,
+        "missing_hours": 13277,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 497
+      },
+      {
+        "feature": "pm10",
+        "gaps": 2321,
+        "missing_hours": 6449,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 343
+      },
+      {
+        "feature": "pm25",
+        "gaps": 2837,
+        "missing_hours": 8739,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 343
+      },
+      {
+        "feature": "pres",
+        "gaps": 235,
+        "missing_hours": 393,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 7
+      },
+      {
+        "feature": "rain",
+        "gaps": 238,
+        "missing_hours": 390,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 6
+      },
+      {
+        "feature": "so2",
+        "gaps": 2846,
+        "missing_hours": 9021,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 457
+      },
+      {
+        "feature": "temp",
+        "gaps": 234,
+        "missing_hours": 398,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 7
+      },
+      {
+        "feature": "wd",
+        "gaps": 1439,
+        "missing_hours": 1822,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 13
+      },
+      {
+        "feature": "wspm",
+        "gaps": 200,
+        "missing_hours": 318,
+        "median_gap_hours": 1,
+        "longest_gap_hours": 5
+      }
+    ],
+    "longest_gaps": [
+      {
+        "station": "Dongsi",
+        "feature": "co",
+        "gap": 74,
+        "hours": 1517,
+        "start": "2013-06-11 12:00:00",
+        "end": "2013-08-13 16:00:00"
+      },
+      {
+        "station": "Dingling",
+        "feature": "co",
+        "gap": 101,
+        "hours": 1051,
+        "start": "2013-09-30 19:00:00",
+        "end": "2013-11-13 13:00:00"
+      },
+      {
+        "station": "Dongsi",
+        "feature": "no2",
+        "gap": 43,
+        "hours": 900,
+        "start": "2014-01-19 09:00:00",
+        "end": "2014-02-25 20:00:00"
+      }
+    ],
+    "suspicious_value_counts": {
+      "co_not_multiple_of_100": 3661,
+      "co_at_10000": 56,
+      "o3_at_1071": 14,
+      "pm25_at_999": 1
+    }
+  },
+  "readback": {
+    "cleaned": {
+      "rows": 420768,
+      "schema_matches": true,
+      "partition_names_checked": true,
+      "part_files": 1461
+    },
+    "aggregates": {
+      "rows": 17532,
+      "schema_matches": true,
+      "partition_names_checked": true,
+      "part_files": 1461
+    },
+    "processed": {
+      "rows": 17532,
+      "schema_matches": true,
+      "partition_names_checked": true,
+      "part_files": 1461
+    },
+    "predictions": {
+      "rows": 3411,
+      "schema_matches": true,
+      "partition_names_checked": true,
+      "part_files": 290
+    },
+    "rejected": {
+      "rows": 0,
+      "schema_matches": true,
+      "partition_names_checked": false,
+      "part_files": 1
+    }
+  },
+  "configuration": {
+    "legacy_source": null,
+    "source": "s3a://csci273-abarca-cano-finalproject-source/raw/beijing_air_quality/",
+    "full_pipeline": true,
+    "destination": "s3a://csci273-abarca-cano-finalproject-destination/runs/",
+    "run_id": "s3-001",
+    "min_daily_hours": 18,
+    "min_group_days": 10,
+    "threshold": 75.0,
+    "s3a": {
+      "spark.hadoop.fs.s3a.aws.credentials.provider": "com.amazonaws.auth.DefaultAWSCredentialsProviderChain",
+      "spark.hadoop.fs.s3a.impl": "org.apache.hadoop.fs.s3a.S3AFileSystem",
+      "spark.jars.packages": "org.apache.hadoop:hadoop-aws:3.3.4",
+      "spark.hadoop.fs.s3a.endpoint.region": "ap-northeast-1"
+    }
+  },
+  "versions": {
+    "python": "3.11.15",
+    "spark": "3.5.2",
+    "java": "17.0.20.1",
+    "hadoop": "3.3.4"
+  },
+  "runtime_seconds": 8005.04,
+  "status": "complete"
+}
