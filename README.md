@@ -4,6 +4,8 @@ PySpark pipeline for the UCI Beijing Multi-Site Air Quality dataset. It reads th
 
 **Question:** using a station's readings up to the end of a day, will the next day's mean PM2.5 at that station be above 75 µg/m³ (China's 24-hour Grade II limit)?
 
+**Repository:** https://github.com/CornOnTheKob/csci273-beijing-air-quality
+
 ## Setup
 
 Python 3.11, PySpark 3.5.2 and Java 17 (Spark 3.5 does not support newer Java versions).
