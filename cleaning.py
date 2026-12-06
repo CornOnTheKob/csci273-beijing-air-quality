@@ -16,7 +16,8 @@ from typing import NamedTuple
 
 from pyspark.sql import DataFrame, SparkSession, Window, functions as F, types as T
 
-DATA_FOLDER = Path(__file__).resolve().parent.parent / "beijing+multi+site+air+quality+data" / "PRSA_Data_20130301-20170228"
+# Local copy laid out like the S3 source prefix: <project>/raw/beijing_air_quality/PRSA_Data_*.csv
+DATA_FOLDER = Path(__file__).resolve().parent.parent / "raw" / "beijing_air_quality"
 RAW_COLUMNS = ["No", "year", "month", "day", "hour", "PM2.5", "PM10", "SO2", "NO2", "CO", "O3",
                "TEMP", "PRES", "DEWP", "RAIN", "wd", "WSPM", "station"]
 RAW_SCHEMA = T.StructType([T.StructField(c, T.StringType()) for c in RAW_COLUMNS])
@@ -44,13 +45,42 @@ def check_pyspark_version():
     return True
 
 
-def build_spark(master=None):
+HADOOP_AWS_PACKAGE = "org.apache.hadoop:hadoop-aws:3.3.4"   # must match the Hadoop bundled with PySpark 3.5.2
+
+
+def s3a_options(environ=None):
+    """S3A connector settings. Credentials are never set here: the AWS SDK default chain
+    reads AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY / AWS_SESSION_TOKEN, AWS_PROFILE or an
+    EC2 instance role. AWS_ENDPOINT_URL (optional) points S3A at a local emulator."""
+    import os
+    environ = os.environ if environ is None else environ
+    options = {"spark.jars.packages": HADOOP_AWS_PACKAGE,
+               "spark.hadoop.fs.s3a.impl": "org.apache.hadoop.fs.s3a.S3AFileSystem",
+               "spark.hadoop.fs.s3a.aws.credentials.provider": "com.amazonaws.auth.DefaultAWSCredentialsProviderChain"}
+    region = environ.get("AWS_REGION") or environ.get("AWS_DEFAULT_REGION")
+    if region:
+        options["spark.hadoop.fs.s3a.endpoint.region"] = region
+    endpoint = environ.get("AWS_ENDPOINT_URL")
+    if endpoint:
+        options.update({"spark.hadoop.fs.s3a.endpoint": endpoint,
+                        "spark.hadoop.fs.s3a.path.style.access": "true",
+                        "spark.hadoop.fs.s3a.connection.ssl.enabled": str(endpoint.startswith("https")).lower()})
+    return options
+
+
+def build_spark(master=None, s3=False):
     check_pyspark_version()
-    builder = (SparkSession.builder.appName("beijing-data-engineering")
+    import os
+    builder = (SparkSession.builder.appName("beijing-air-quality")
+               # Default 1g driver heap runs out during model fitting; override with SPARK_DRIVER_MEMORY.
+               .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "4g"))
                .config("spark.sql.session.timeZone", "Asia/Shanghai")
                .config("spark.sql.shuffle.partitions", "8")
                .config("spark.ui.showConsoleProgress", "false")
                .config("spark.sql.ansi.enabled", "false"))
+    if s3:
+        for key, value in s3a_options().items():
+            builder = builder.config(key, value)
     spark = (builder.master(master) if master else builder).getOrCreate()
     if spark.version != pyspark.__version__:
         actual = spark.version
@@ -468,14 +498,16 @@ def main(argv=None):
     from daily_features import build_daily, label_daily, daily_report
     from eda import write_eda
     from preprocessing import fit_preprocessors
-    spark = build_spark()
+    from model import run_models
+    source = args.source or args.legacy_source or str(DATA_FOLDER)
+    spark = build_spark(s3=any(str(p).startswith("s3a://") for p in (source, args.destination)))
     spark.sparkContext.setLogLevel("WARN")
     started = time.monotonic()
     try:
         run = reserve_run(spark, args.destination, args.run_id)
         print(f"Saving this run to: {run}", flush=True)
-        print("[1/5] Reading and validating the station files...", flush=True)
-        raw = read_raw(spark, args.source or args.legacy_source or str(DATA_FOLDER)).cache()
+        print("[1/6] Reading and validating the station files...", flush=True)
+        raw = read_raw(spark, source).cache()
         result = clean(raw)
         result.valid.cache()
         result.rejected.cache()
@@ -483,35 +515,45 @@ def main(argv=None):
         write_text(spark, run+"/reports/cleaning_quality.json", json.dumps(report, indent=2, default=str, allow_nan=False))
         if report['counts']['valid'] == 0 or any(r['hours'] == 0 for r in report['coverage']):
             raise ValueError("No valid records or an entirely absent station; inspect cleaning_quality.json")
-        print(f"[2/5] Building daily summaries from {report['counts']['valid']:,} valid hourly records...", flush=True)
+        print(f"[2/6] Building daily summaries from {report['counts']['valid']:,} valid hourly records...", flush=True)
         daily = build_daily(result.valid, args.min_daily_hours).cache()
         labeled = label_daily(daily, args.min_daily_hours, args.threshold).cache()
-        print("[3/5] Fitting training-only imputers and preparing daily features...", flush=True)
+        print("[3/6] Fitting training-only imputers and preparing daily features...", flush=True)
         processed, imputation_report = fit_preprocessors(labeled, args.min_group_days)
         processed = processed.cache()
         report['daily'] = daily_report(daily, labeled, args.min_daily_hours)
         report['imputation'] = imputation_report
-        print("[4/5] Calculating missingness, outages and EDA summaries...", flush=True)
+        print("[4/6] Calculating missingness, outages and EDA summaries...", flush=True)
         report['eda'] = write_eda(result.valid, daily, run)
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             daily.explain("formatted")
         write_text(spark, run+"/reports/aggregation_plan.txt", buffer.getvalue())
-        print("[5/5] Saving tables and reading them back to verify the results...", flush=True)
+        print("[5/6] Choosing the classifier on validation, then scoring the test split once...", flush=True)
+        predictions, metrics = run_models(processed)
+        print("[6/6] Saving tables and reading them back to verify the results...", flush=True)
         report['readback'] = {"cleaned":write_table(result.valid, run+"/cleaned"),
                               "aggregates":write_table(daily, run+"/aggregates"),
                               "processed":write_table(processed, run+"/processed"),
+                              "predictions":write_table(predictions, run+"/predictions"),
                               "rejected":write_table(result.rejected, run+"/rejected", False)}
-        report['configuration'] = {**vars(args), "source":args.source or args.legacy_source or str(DATA_FOLDER)}
+        metrics['run_id'] = args.run_id
+        write_text(spark, run+"/reports/metrics.json", json.dumps(metrics, indent=2, default=str, allow_nan=False))
+        report['configuration'] = {**vars(args), "source":source,
+                                   "s3a":{k:v for k,v in spark.sparkContext.getConf().getAll() if "s3a" in k or k == "spark.jars.packages"}}
         report['versions'] = {"python":platform.python_version(),"spark":spark.version,
                               "java":spark._jvm.java.lang.System.getProperty("java.version"),
                               "hadoop":spark._jvm.org.apache.hadoop.util.VersionInfo.getVersion()}
         report['runtime_seconds'] = round(time.monotonic()-started, 2)
-        report['status'] = "data_engineering_complete"
-        report['pending'] = ["Fit/evaluate classifier with fixed split and both imputers", "Assessed EC2 S3A run and S3 evidence"]
+        report['status'] = "complete"
         write_text(spark, run+"/reports/data_quality.json", json.dumps(report, indent=2, default=str, allow_nan=False))
-        write_text(spark, run+"/RUN_COMPLETE.json", json.dumps({"stage":"data_engineering", "report":"reports/data_quality.json"}))
-        print(json.dumps({"run":run,"counts":report['counts'],"daily":report['daily'],"runtime_seconds":report['runtime_seconds']}, indent=2, default=str))
+        write_text(spark, run+"/RUN_COMPLETE.json", json.dumps({"stage":"complete", "reports":["reports/data_quality.json", "reports/metrics.json"],
+                                                                 "runtime_seconds":report['runtime_seconds']}))
+        summary = {n: {k: metrics['imputer_comparison'][n]['test'][k] for k in ("accuracy", "weighted_f1")} for n in ("custom", "baseline")}
+        summary['majority'] = {k: metrics['majority_baseline']['test'][k] for k in ("accuracy", "weighted_f1")}
+        print(json.dumps({"run":run,"counts":report['counts'],"readback":report['readback'],
+                          "chosen_model":metrics['model_selection']['chosen']['name'],"test_metrics":summary,
+                          "runtime_seconds":report['runtime_seconds']}, indent=2, default=str))
         print(f"\nFinished. Results: {run}\nTo see the latest completed results, run: python view_results.py")
     finally:
         spark.stop()

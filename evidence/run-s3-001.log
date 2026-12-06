@@ -1,0 +1,150 @@
+26/12/04 10:33:27 WARN Utils: Your hostname, Jamess-MacBook-Pro.local resolves to a loopback address: 127.0.0.1; using 192.168.1.13 instead (on interface en0)
+26/12/04 10:33:27 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/Users/jamesabarca/Documents/All%20Files/big-data/final%20project/csci273-beijing-air-quality/env/lib/python3.11/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /Users/jamesabarca/.ivy2/cache
+The jars for the packages stored in: /Users/jamesabarca/.ivy2/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-6450be1a-465d-4a46-bb51-092d591fa1fb;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+:: resolution report :: resolve 76ms :: artifacts dl 3ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-6450be1a-465d-4a46-bb51-092d591fa1fb
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/2ms)
+26/12/04 10:33:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/04 10:33:29 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+Saving this run to: s3a://csci273-abarca-cano-finalproject-destination/runs/s3-001
+[1/6] Reading and validating the station files...
+26/12/04 10:33:38 WARN CacheManager: Asked to cache already cached data.
+26/12/04 10:33:39 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2/6] Building daily summaries from 420,768 valid hourly records...
+[3/6] Fitting training-only imputers and preparing daily features...
+26/12/04 10:33:56 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:33:56 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:33:56 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:33:56 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:33:56 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:33:56 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:33:56 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:33:56 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:34:00 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:34:00 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:34:00 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:34:00 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:34:00 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:34:00 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:34:00 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:34:00 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 10:34:09 WARN CacheManager: Asked to cache already cached data.
+[4/6] Calculating missingness, outages and EDA summaries...
+[5/6] Choosing the classifier on validation, then scoring the test split once...
+26/12/04 10:34:34 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.JNIBLAS
+26/12/04 10:34:34 WARN InstanceBuilder: Failed to load implementation from:dev.ludovic.netlib.blas.VectorBLAS
+26/12/04 10:34:52 WARN DAGScheduler: Broadcasting large task binary with size 1207.3 KiB
+26/12/04 10:34:54 WARN DAGScheduler: Broadcasting large task binary with size 1256.6 KiB
+26/12/04 10:34:54 WARN DAGScheduler: Broadcasting large task binary with size 1227.7 KiB
+26/12/04 10:34:58 WARN DAGScheduler: Broadcasting large task binary with size 1207.3 KiB
+26/12/04 10:34:58 WARN DAGScheduler: Broadcasting large task binary with size 1634.8 KiB
+26/12/04 10:34:58 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+26/12/04 10:34:59 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/04 10:35:00 WARN DAGScheduler: Broadcasting large task binary with size 2.8 MiB
+26/12/04 10:35:01 WARN DAGScheduler: Broadcasting large task binary with size 2.7 MiB
+26/12/04 10:35:04 WARN DAGScheduler: Broadcasting large task binary with size 1207.5 KiB
+26/12/04 10:35:05 WARN DAGScheduler: Broadcasting large task binary with size 1634.9 KiB
+26/12/04 10:35:05 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+26/12/04 10:35:05 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/04 10:35:07 WARN DAGScheduler: Broadcasting large task binary with size 2.8 MiB
+26/12/04 10:35:07 WARN DAGScheduler: Broadcasting large task binary with size 2.7 MiB
+26/12/04 10:35:11 WARN DAGScheduler: Broadcasting large task binary with size 1209.2 KiB
+26/12/04 10:35:11 WARN DAGScheduler: Broadcasting large task binary with size 1629.7 KiB
+26/12/04 10:35:11 WARN DAGScheduler: Broadcasting large task binary with size 2.3 MiB
+26/12/04 10:35:12 WARN DAGScheduler: Broadcasting large task binary with size 3.4 MiB
+26/12/04 10:35:14 WARN DAGScheduler: Broadcasting large task binary with size 2.8 MiB
+26/12/04 10:35:14 WARN DAGScheduler: Broadcasting large task binary with size 2.8 MiB
+26/12/04 10:35:15 WARN DAGScheduler: Broadcasting large task binary with size 4.8 MiB
+26/12/04 10:35:16 WARN DAGScheduler: Broadcasting large task binary with size 4.9 MiB
+26/12/04 10:35:17 WARN DAGScheduler: Broadcasting large task binary with size 4.9 MiB
+26/12/04 10:35:18 WARN DAGScheduler: Broadcasting large task binary with size 4.9 MiB
+26/12/04 10:35:19 WARN DAGScheduler: Broadcasting large task binary with size 4.9 MiB
+26/12/04 10:35:21 WARN DAGScheduler: Broadcasting large task binary with size 4.9 MiB
+26/12/04 10:35:22 WARN DAGScheduler: Broadcasting large task binary with size 4.9 MiB
+[6/6] Saving tables and reading them back to verify the results...
+26/12/04 12:38:02 WARN DAGScheduler: Broadcasting large task binary with size 4.8 MiB
+26/12/04 12:38:04 WARN DAGScheduler: Broadcasting large task binary with size 4.9 MiB
+26/12/04 12:38:08 WARN DAGScheduler: Broadcasting large task binary with size 5.1 MiB
+26/12/04 12:46:37 WARN DAGScheduler: Broadcasting large task binary with size 4.8 MiB
+{
+  "run": "s3a://csci273-abarca-cano-finalproject-destination/runs/s3-001",
+  "counts": {
+    "input": 420768,
+    "valid": 420768,
+    "rejected": 0,
+    "rejected_by_reason": {},
+    "reconciles": true
+  },
+  "readback": {
+    "cleaned": {
+      "rows": 420768,
+      "schema_matches": true,
+      "partition_names_checked": true,
+      "part_files": 1461
+    },
+    "aggregates": {
+      "rows": 17532,
+      "schema_matches": true,
+      "partition_names_checked": true,
+      "part_files": 1461
+    },
+    "processed": {
+      "rows": 17532,
+      "schema_matches": true,
+      "partition_names_checked": true,
+      "part_files": 1461
+    },
+    "predictions": {
+      "rows": 3411,
+      "schema_matches": true,
+      "partition_names_checked": true,
+      "part_files": 290
+    },
+    "rejected": {
+      "rows": 0,
+      "schema_matches": true,
+      "partition_names_checked": false,
+      "part_files": 1
+    }
+  },
+  "chosen_model": "rf_100_d8",
+  "test_metrics": {
+    "custom": {
+      "accuracy": 0.7299912049252418,
+      "weighted_f1": 0.7301226267934537
+    },
+    "baseline": {
+      "accuracy": 0.7267663441805922,
+      "weighted_f1": 0.7269555111465449
+    },
+    "majority": {
+      "accuracy": 0.6136030489592494,
+      "weighted_f1": 0.4666683072208245
+    }
+  },
+  "runtime_seconds": 8005.04
+}
+
+Finished. Results: s3a://csci273-abarca-cano-finalproject-destination/runs/s3-001
+To see the latest completed results, run: python view_results.py
